@@ -1,0 +1,8 @@
+pre-commit>=3.6
+pytest>=7.4
+pytest-cov>=4.1
+ruff>=0.4
+mypy>=1.10
+types-Pillow>=10.3
+bandit>=1.7
+pip-audit>=2.7

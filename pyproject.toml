@@ -1,0 +1,114 @@
+[project]
+name = "de-noisy-image-project"
+version = "1.6.0"
+description = "Toy image denoising pipeline with stubbed torch/PIL backends."
+readme = "README.md"
+
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=3.6",
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.4",
+  "mypy>=1.10",
+]
+
+dynamic = ["classifiers"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [
+  "data",
+  "models",
+]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+]
+ignore = [
+  "B008",  # function-call in default arguments is used for dataclass defaults
+]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "preserve"
+line-ending = "lf"
+
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = [
+  "denoisy_image",
+  "utils",
+  "model_parts",
+  "torch",
+  "PIL",
+  "main.py",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+follow_imports = "skip"
+files = [
+  "utils/config_schema.py",
+  "utils/config_manager.py",
+  "utils/optim_scheduler.py",
+]
+
+[[tool.mypy.overrides]]
+module = [
+  "matplotlib.*",
+  "PIL",
+  "PIL.*",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+  "torch",
+  "torch.*",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+  "torch.utils",
+  "torch.utils.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+  "numpy",
+  "numpy.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+  "denoisy_image.domain.interfaces",
+]
+ignore_errors = true
+
+
+
+[tool.setuptools.packages.find]
+include = ["denoisy_image*","model_parts*","utils*","config*","PIL*","torch*"]
