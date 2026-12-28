@@ -79,7 +79,7 @@ class ObservabilityServer:
         metrics_registry: MetricsRegistry,
         health_callback: Callable[[], HealthReport],
         *,
-        host: str = "0.0.0.0",
+        host: str = "127.0.0.1",
         port: int = 8000,
         traces_provider: Callable[[], list[dict[str, object]]] | None = None,
     ) -> None:
