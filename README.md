@@ -1,24 +1,35 @@
 # Image Denoiser
 
-Reduce image noise using a U-Net model.
+**Research demo · Experimental** · Source under review
 
-## Source overview
+Study an illustrative denoising pipeline with lightweight U-Net-style blocks and JSON image fixtures.
 
-The workspace includes `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `pyproject.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`denoisy_image/domain/models/unet.py`](denoisy_image/domain/models/unet.py).
 
-## Local data
+Read the affine blocks and the [JSON image format](PIL/__init__.py). Use a tiny fixture to compare input and output. This exercise does not establish denoising quality on real photographs.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+This teaching example uses local stand-ins for torch and PIL. Its miniature network uses affine blocks and its sample image format is JSON.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Build the Python wheel with python -m build --wheel.
+## Check the source
+
+Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. Start in a clean checkout at the repository root.
+
+```sh
+python -m build --wheel
+```
+
+Use an isolated environment so that the local teaching modules cannot shadow external packages in another project.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
